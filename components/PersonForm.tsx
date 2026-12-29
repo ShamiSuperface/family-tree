@@ -22,6 +22,7 @@ function toInput(person?: Person): PersonInput {
     deathDate: person?.deathDate ?? null,
     photo: person?.photo ?? "/placeholder-avatar.svg",
     bio: person?.bio ?? "",
+    sources: person?.sources ?? "",
     residence: person?.residence ?? "",
     occupation: person?.occupation ?? "",
     parents: person?.parents ?? [],
@@ -340,6 +341,20 @@ export default function PersonForm({ people, initial, onSubmit, onCancel, onDele
             value={input.bio}
             onChange={(e) => setInput({ ...input, bio: e.target.value })}
             rows={4}
+            className="w-full resize-none rounded-lg border-2 border-amber-400 bg-[var(--surface)] px-3 py-2 text-sm text-stone-900 outline-none focus:border-amber-600"
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${uid}-sources`} className="mb-1 block text-sm font-medium text-stone-700">
+            מקורות (מאיפה ידוע כל פרט - תעודות, זיכרון משפחתי, מצבה וכו&apos;)
+          </label>
+          <textarea
+            id={`${uid}-sources`}
+            value={input.sources}
+            onChange={(e) => setInput({ ...input, sources: e.target.value })}
+            rows={3}
+            placeholder={"לדוגמה:\nתאריך לידה - לפי תעודת לידה סרוקה\nתאריך פטירה - לפי מצבה בבית העלמין"}
             className="w-full resize-none rounded-lg border-2 border-amber-400 bg-[var(--surface)] px-3 py-2 text-sm text-stone-900 outline-none focus:border-amber-600"
           />
         </div>

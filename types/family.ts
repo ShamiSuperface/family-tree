@@ -17,6 +17,8 @@ export interface Person {
   deathDate: string | null;
   photo: string;
   bio: string;
+  /** Where the facts above came from — records, testimony, a gravestone, etc. */
+  sources: string;
   residence: string;
   occupation: string;
   parents: string[];

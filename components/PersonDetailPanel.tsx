@@ -231,6 +231,15 @@ export default function PersonDetailPanel({ person, people, onClose, onEdit, onS
           </p>
         )}
 
+        {person.sources && (
+          <div className="mt-4 rounded-lg bg-amber-50 p-3">
+            <h3 className="mb-1 text-xs font-semibold text-amber-900">📜 מקורות</h3>
+            <p className="whitespace-pre-line text-xs leading-relaxed text-stone-500">
+              {person.sources}
+            </p>
+          </div>
+        )}
+
         {person.gallery.length > 0 && (
           <div className="mt-6">
             <h3 className="mb-2 text-sm font-semibold text-amber-900">גלריה</h3>
